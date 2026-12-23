@@ -658,12 +658,12 @@
             color: #64748b;
         }
 
-        /* ==================== 3. 하단 50:50 분할 (좌: 1234 2x2 카드 / 우: 아이소메트릭 도시 지도) ==================== */
+        /* ==================== 3. 하단 분할 (좌: 1·2 / 3·4 2x2 카드 / 우: 확대된 아이소메트릭 도시 지도) ==================== */
         .tasks-main {
             flex: 1 1 auto;
             padding: 4px 16px 16px;
             display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
             gap: 14px;
             align-items: stretch;
         }
@@ -671,16 +671,16 @@
         .task-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
+            gap: 10px;
             min-width: 0;
         }
 
         .task-card {
             background: #ffffff;
             border: 2.5px solid var(--ink);
-            border-radius: 20px;
-            padding: 10px 12px 12px;
-            min-height: 192px;
+            border-radius: 18px;
+            padding: 8px 10px 10px;
+            min-height: 182px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -775,16 +775,16 @@
             justify-content: center;
             position: relative;
             margin: 2px 0;
-            min-height: 102px;
+            min-height: 92px;
         }
         .task-card.is-done .card-art {
             opacity: 0.55;
         }
         .illu-svg {
             width: 100%;
-            max-width: 132px;
-            height: 105px;
-            max-height: 105px;
+            max-width: 118px;
+            height: 94px;
+            max-height: 94px;
             display: block;
             flex-shrink: 0;
         }
@@ -811,10 +811,28 @@
         .card-title {
             margin: 0;
             text-align: center;
-            font-size: 20px;
+            font-size: 18px;
             line-height: 1.2;
             color: var(--ink);
             word-break: keep-all;
+        }
+        .task-card.is-done .card-title {
+            text-decoration: line-through;
+            color: #94a3b8;
+        }
+
+        /* ==================== 오른쪽: 아이소메트릭 3D 도시 지도 패널 ==================== */
+        .iso-panel {
+            background: #ffffff;
+            border: 2.5px solid var(--ink);
+            border-radius: 20px;
+            padding: 12px 14px;
+            box-shadow: 0 4px 0 rgba(30, 41, 59, 0.14);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 0;
+            min-height: 430px;
         }
         .task-card.is-done .card-title {
             text-decoration: line-through;
@@ -912,7 +930,7 @@
             position: relative;
             flex: 1 1 auto;
             width: 100%;
-            min-height: 290px;
+            min-height: 325px;
             border: 1.5px solid #cbd5e1;
             border-radius: 14px;
             overflow: hidden;
@@ -1710,22 +1728,22 @@
                                     <polygon points="3,3 12,-2 12,2 3,7"/>
                                 </g>
                             </g>
-                            <!-- 우측 상단 화이트 고층 타워 1 & 2 -->
-                            <g transform="translate(274,102)">
-                                <polygon points="0,-32 16,-24 0,-16 -16,-24" fill="url(#wTop)"/>
-                                <polygon points="-16,-24 0,-16 0,46 -16,38" fill="url(#wLeft)"/>
-                                <polygon points="16,-24 0,-16 0,46 16,38" fill="url(#wRight)"/>
+                            <!-- 우측 상단 화이트 고층 타워 1 & 2 (가운데 상단 집 자리를 비우기 위해 좌우로 이동) -->
+                            <g transform="translate(226,112)">
+                                <polygon points="0,-30 15,-22 0,-14 -15,-22" fill="url(#wTop)"/>
+                                <polygon points="-15,-22 0,-14 0,42 -15,34" fill="url(#wLeft)"/>
+                                <polygon points="15,-22 0,-14 0,42 15,34" fill="url(#wRight)"/>
                                 <g fill="#94a3b8" opacity="0.45">
-                                    <polygon points="-12,-14 -3,-9 -3,-6 -12,-11"/>
-                                    <polygon points="-12,-4 -3,1 -3,4 -12,-1"/>
-                                    <polygon points="-12,6 -3,11 -3,14 -12,9"/>
-                                    <polygon points="-12,16 -3,21 -3,24 -12,19"/>
+                                    <polygon points="-11,-12 -3,-8 -3,-5 -11,-9"/>
+                                    <polygon points="-11,-2 -3,2 -3,5 -11,1"/>
+                                    <polygon points="-11,8 -3,12 -3,15 -11,11"/>
+                                    <polygon points="-11,18 -3,22 -3,25 -11,21"/>
                                 </g>
                             </g>
-                            <g transform="translate(324,120)">
-                                <polygon points="0,-28 16,-20 0,-12 -16,-20" fill="url(#wTop)"/>
-                                <polygon points="-16,-20 0,-12 0,42 -16,34" fill="url(#wLeft)"/>
-                                <polygon points="16,-20 0,-12 0,42 16,34" fill="url(#wRight)"/>
+                            <g transform="translate(414,128)">
+                                <polygon points="0,-26 15,-18 0,-10 -15,-18" fill="url(#wTop)"/>
+                                <polygon points="-15,-18 0,-10 0,38 -15,30" fill="url(#wLeft)"/>
+                                <polygon points="15,-18 0,-10 0,38 15,30" fill="url(#wRight)"/>
                             </g>
                             <!-- 포인트 테라코타/주황 벽돌색 아파트 (하단 우측으로 이동) -->
                             <g transform="translate(466,262)">
@@ -1777,42 +1795,42 @@
                             <!-- 야간/근무 시간대 IT회사 창문 발광 -->
                             <g id="it-glow-windows" opacity="0.85">
                                 <polygon points="-24,-4 -15,0.5 -15,7 -24,2.5" class="it-glow" fill="#bae6fd"/>
-                                <polygon points="-12,2 -3,6.5 -3,13 -12,8.5" class="it-glow" fill="#bae6fd"/>
-                                <polygon points="-24,20 -15,24.5 -15,31 -24,26.5" class="it-glow" fill="#bae6fd"/>
-                                <polygon points="3,6.5 12,2 12,8.5 3,13" class="it-glow" fill="#7dd3fc"/>
+                        <!-- 8) 기존 집 자리 → 주차장 (하얀색 SUV & 회색 승용차 주차 구역) -->
+                        <g id="iso-parking-lot" transform="translate(320,248)">
+                            <!-- 아스팔트 주차장 바닥 -->
+                            <polygon points="-44,6 0,-16 48,8 4,30" fill="#475569"/>
+                            <!-- 연석 테두리 -->
+                            <polygon points="-44,6 0,-16 48,8 4,30" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-linejoin="round"/>
+                            <!-- 흰색 주차 구획선 -->
+                            <line x1="-18" y1="-7" x2="18" y2="11" stroke="#f8fafc" stroke-width="1.6" stroke-dasharray="4 2" opacity="0.9"/>
+                            <line x1="-22" y1="17" x2="16" y2="-2" stroke="#f8fafc" stroke-width="1.4" opacity="0.85"/>
+                            <!-- 작은 주차장 표지판 (P) -->
+                            <g transform="translate(-38,-2)">
+                                <line x1="0" y1="0" x2="0" y2="-16" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+                                <rect x="-7" y="-26" width="14" height="12" rx="3" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+                                <text x="0" y="-17.2" text-anchor="middle" font-size="8.5" font-weight="900" fill="#ffffff">P</text>
                             </g>
-                            <!-- 깔끔한 미니 핀 배지 -->
-                            <g class="iso-pin-float" transform="translate(0,-56)" filter="url(#pinShadow)">
-                                <rect x="-28" y="-12" width="56" height="19" rx="9.5" fill="#0284c7"/>
-                                <polygon points="-4,7 4,7 0,12" fill="#0284c7"/>
-                                <text x="0" y="1" text-anchor="middle" font-family="'Jua', sans-serif" font-size="10.5" fill="#ffffff">💻 IT회사</text>
+                            <!-- 상시 주차된 하얀색 SUV -->
+                            <g id="iso-white-suv" transform="translate(-14,-2)">
+                                <ellipse cx="0" cy="7.5" rx="16" ry="7" fill="rgba(15,23,42,0.28)"/>
+                                <circle cx="-7.5" cy="6.2" r="3.2" fill="#1e293b"/>
+                                <circle cx="7.5" cy="6.2" r="3.2" fill="#1e293b"/>
+                                <!-- SUV 차체 (승용차보다 높고 각진 실루엣) -->
+                                <path d="M-14,3.5 L-13.5,-3.5 L-9,-10.5 L6.5,-10.5 L11,-3.5 L15,-1.5 L15,3.5 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.9" stroke-linejoin="round"/>
+                                <path d="M-13.5,-1.5 L14.5,-1.5 L14.5,3 L-13.5,3 Z" fill="#e2e8f0"/>
+                                <!-- 루프랙 -->
+                                <line x1="-8" y1="-11.5" x2="5.5" y2="-11.5" stroke="#64748b" stroke-width="1.2" stroke-linecap="round"/>
+                                <!-- 유리창 -->
+                                <path d="M-8,-3.5 L-6,-8.8 L-1,-8.8 L-1,-3.5 Z" fill="#93c5fd"/>
+                                <path d="M1,-3.5 L1,-8.8 L5.5,-8.8 L9,-3.5 Z" fill="#bae6fd"/>
+                                <!-- 헤드라이트 / 테일램프 -->
+                                <circle cx="13.5" cy="1" r="1.6" fill="#fef08a"/>
+                                <rect x="-14.2" y="-1.5" width="2" height="3.2" rx="0.6" fill="#ef4444"/>
                             </g>
                         </g>
 
-                        <!-- 7) 핵심 랜드마크 ②: 학교 (화이트 & 파란 수평 띠 창문 현대식 건물) -->
-                        <g id="iso-landmark-school" transform="translate(158,214)">
-                            <polygon points="-38,34 0,52 38,34 0,16" fill="rgba(15,23,42,0.1)"/>
-                            <!-- 본관 -->
-                            <polygon points="-34,6 0,23 0,46 -34,29" fill="url(#wLeft)"/>
-                            <polygon points="34,6 0,23 0,46 34,29" fill="url(#wRight)"/>
-                            <polygon points="0,-11 34,6 0,23 -34,6" fill="url(#wTop)"/>
-                            <!-- 파란 수평 띠 창문 -->
-                            <polygon points="-29,12 -4,24 -4,29 -29,17" class="iso-win-light" fill="#0ea5e9"/>
-                            <polygon points="-29,21 -4,33 -4,38 -29,26" class="iso-win-light" fill="#0284c7"/>
-                            <polygon points="4,24 29,12 29,17 4,29" class="iso-win-light" fill="#0369a1"/>
-                            <polygon points="4,33 29,21 29,26 4,38" class="iso-win-light" fill="#075985"/>
-                            <!-- 옥상 녹지 테라스 -->
-                            <polygon points="-14,6 0,-1 14,6 0,13" fill="#84cc43"/>
-                            <!-- 깔끔한 미니 핀 배지 -->
-                            <g class="iso-pin-float" transform="translate(0,-30)" filter="url(#pinShadow)">
-                                <rect x="-24" y="-12" width="48" height="19" rx="9.5" fill="#0f766e"/>
-                                <polygon points="-4,7 4,7 0,12" fill="#0f766e"/>
-                                <text x="0" y="1" text-anchor="middle" font-family="'Jua', sans-serif" font-size="10.5" fill="#ffffff">🏫 학교</text>
-                            </g>
-                        </g>
-
-                        <!-- 8) 핵심 랜드마크 ③: 우리 집 (도시 가운데로 이동) -->
-                        <g id="iso-landmark-home" transform="translate(320,240)">
+                        <!-- 8-2) 핵심 랜드마크 ③: 우리 집 (가운데 상단으로 이동) -->
+                        <g id="iso-landmark-home" transform="translate(320,132)">
                             <!-- 그림자 -->
                             <polygon points="-38,38 0,56 38,38 0,20" fill="rgba(15,23,42,0.12)"/>
                             <!-- 1층 -->
@@ -1848,8 +1866,8 @@
                         </g>
 
                         <!-- 10) 가족 캐릭터 & 회색 승용차 레이어 -->
-                        <!-- 세련된 회색 승용차 (isometric gray sedan: 19:00~20:30 IT회사 -> 우리 집 주행) -->
-                        <g id="iso-dad-car" transform="translate(290,262)">
+                        <!-- 세련된 회색 승용차 (isometric gray sedan: 19:00~20:30 IT회사 -> 주차장 주행) -->
+                        <g id="iso-dad-car" transform="translate(338,256)">
                             <g id="iso-car-beam" opacity="0">
                                 <polygon points="10,4 38,14 34,0" fill="url(#headlightBeam)"/>
                             </g>
@@ -1886,8 +1904,8 @@
                             </g>
                         </g>
 
-                        <!-- 엄마 캐릭터 (우리 집 앞 테라스에서 상주 + 운동 애니메이션) -->
-                        <g id="iso-char-mom" transform="translate(360,262)">
+                        <!-- 엄마 캐릭터 (가운데 상단 우리 집 앞 테라스에서 상주 + 운동 애니메이션) -->
+                        <g id="iso-char-mom" transform="translate(360,154)">
                             <ellipse cx="0" cy="3" rx="6" ry="2.6" fill="rgba(15,23,42,0.2)"/>
                             <g class="mom-body-anim">
                                 <line class="mom-arm-l" x1="-3.5" y1="-9" x2="-9" y2="-15" stroke="#ec4899" stroke-width="2.6" stroke-linecap="round"/>
@@ -2731,8 +2749,8 @@
         const DAD_COMMUTE_PATH = [
             { x: 456, y: 208 }, // 오른쪽 구석 IT회사 앞 도로 출발
             { x: 392, y: 238 }, // 중앙 교차로 진입
-            { x: 338, y: 256 }, // 강변 도로 통과
-            { x: 290, y: 262 }  // 가운데 우리 집 앞 주차장 도착
+            { x: 362, y: 252 }, // 주차장 진입로
+            { x: 338, y: 256 }  // 주차장 회색 승용차 자리 도착
         ];
 
         function interpolatePolyline(points, t) {
@@ -2849,11 +2867,11 @@
             } else {
                 // 20:30~10:00 집에서 휴식
                 dadChar.setAttribute('opacity', '1');
-                dadChar.setAttribute('transform', 'translate(338,278)');
+                dadChar.setAttribute('transform', 'translate(336,168)');
                 dadBubble.textContent = '집에서 휴식';
                 dadStatus.textContent = '집에서 휴식중 🏠';
-                // 집 앞 주차
-                car.setAttribute('transform', 'translate(290,262)');
+                // 중앙 주차장(하얀색 SUV 옆)에 회색 승용차 주차
+                car.setAttribute('transform', 'translate(338,256)');
                 carBeam.setAttribute('opacity', '0');
                 carExhaust.setAttribute('opacity', '0');
                 carBubble.setAttribute('opacity', '0');
@@ -2870,7 +2888,7 @@
                 doyulBubble.textContent = '수업중 🎒';
                 doyulStatus.textContent = '학교 수업중 (9:30~14시)';
             } else {
-                doyulChar.setAttribute('transform', 'translate(302,280)');
+                doyulChar.setAttribute('transform', 'translate(302,168)');
                 doyulBubble.textContent = '집에 있어요 😊';
                 doyulStatus.textContent = '집에 있어요 😊';
             }
