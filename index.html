@@ -1795,6 +1795,49 @@
                             <!-- 야간/근무 시간대 IT회사 창문 발광 -->
                             <g id="it-glow-windows" opacity="0.85">
                                 <polygon points="-24,-4 -15,0.5 -15,7 -24,2.5" class="it-glow" fill="#bae6fd"/>
+                                <polygon points="-12,2 -3,6.5 -3,13 -12,8.5" class="it-glow" fill="#bae6fd"/>
+                                <polygon points="-24,8 -15,12.5 -15,19 -24,14.5" class="it-glow" fill="#bae6fd"/>
+                                <polygon points="-12,14 -3,18.5 -3,25 -12,20.5" class="it-glow" fill="#bae6fd"/>
+                                <polygon points="-24,20 -15,24.5 -15,31 -24,26.5" class="it-glow" fill="#bae6fd"/>
+                                <polygon points="3,6.5 12,2 12,8.5 3,13" class="it-glow" fill="#bae6fd"/>
+                                <polygon points="15,0.5 24,-4 24,2.5 15,7" class="it-glow" fill="#bae6fd"/>
+                                <polygon points="3,18.5 12,14 12,20.5 3,25" class="it-glow" fill="#bae6fd"/>
+                            </g>
+                            <!-- IT회사 핀 배지 -->
+                            <g class="iso-pin-float" transform="translate(0,-48)" filter="url(#pinShadow)">
+                                <rect x="-34" y="-12" width="68" height="19" rx="9.5" fill="#0284c7"/>
+                                <polygon points="-4,7 4,7 0,12" fill="#0284c7"/>
+                                <text x="0" y="1" text-anchor="middle" font-family="'Jua', sans-serif" font-size="10.5" fill="#ffffff">🏢 아빠회사</text>
+                            </g>
+                        </g>
+
+                        <!-- 7) 핵심 랜드마크 ②: 학교 (좌측 위치 그대로 유지) -->
+                        <g id="iso-landmark-school" transform="translate(152,218)">
+                            <!-- 그림자 -->
+                            <polygon points="-34,26 0,43 34,26 0,9" fill="rgba(15,23,42,0.12)"/>
+                            <!-- 본관 -->
+                            <polygon points="-28,-2 0,12 0,34 -28,20" fill="#fef3c7"/>
+                            <polygon points="28,-2 0,12 0,34 28,20" fill="#e2e8f0"/>
+                            <polygon points="0,-16 28,-2 0,12 -28,-2" fill="#f97316"/>
+                            <!-- 창문 -->
+                            <g class="iso-win-light" fill="#38bdf8">
+                                <polygon points="-22,6 -13,10.5 -13,17 -22,12.5"/>
+                                <polygon points="-10,12 -3,15.5 -3,22 -10,18.5"/>
+                                <polygon points="5,15 13,11 13,17.5 5,21.5"/>
+                                <polygon points="16,9.5 23,6 23,12.5 16,16"/>
+                            </g>
+                            <!-- 작은 시계 장식 -->
+                            <circle cx="0" cy="0" r="4.5" fill="#ffffff" stroke="#1e293b" stroke-width="1"/>
+                            <line x1="0" y1="0" x2="0" y2="-2.2" stroke="#1e293b" stroke-width="0.9"/>
+                            <line x1="0" y1="0" x2="1.8" y2="1" stroke="#1e293b" stroke-width="0.9"/>
+                            <!-- 학교 핀 배지 -->
+                            <g class="iso-pin-float" transform="translate(0,-30)" filter="url(#pinShadow)">
+                                <rect x="-26" y="-12" width="52" height="19" rx="9.5" fill="#16a34a"/>
+                                <polygon points="-4,7 4,7 0,12" fill="#16a34a"/>
+                                <text x="0" y="1" text-anchor="middle" font-family="'Jua', sans-serif" font-size="10.5" fill="#ffffff">🏫 학교</text>
+                            </g>
+                        </g>
+
                         <!-- 8) 기존 집 자리 → 주차장 (하얀색 SUV & 회색 승용차 주차 구역) -->
                         <g id="iso-parking-lot" transform="translate(320,248)">
                             <!-- 아스팔트 주차장 바닥 -->
@@ -2848,7 +2891,7 @@
                 dadChar.setAttribute('opacity', '1');
                 dadChar.setAttribute('transform', 'translate(490,234)');
                 dadBubble.textContent = '근무중 💻';
-                dadStatus.textContent = 'IT회사 근무중 (10~19시)';
+                dadStatus.textContent = '아빠회사 근무중 (10~19시)';
                 // 회사 근처 주차
                 car.setAttribute('transform', 'translate(456,208)');
                 carBeam.setAttribute('opacity', '0');
